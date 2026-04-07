@@ -1,15 +1,27 @@
-{% extends "learning_logs/base.html" %}
+{% extends "learning_logs/base.html" %} {% block content %}
+<h1>Topics</h1>
 
-{% block content %}
-    
-    <h1>Topics</h1>
-
+<!-- Affiche la liste des sujets -->
+<ul>
+  {% for topic in topics %}
+  <!-- Chaque sujet est affiché comme un élément de liste -->
+  <li>
+    {{ topic }}
+    <!-- Affiche les entrées du sujet -->
     <ul>
-    {% for topic in topics %}
-        <li>{{ topic }}</li>
-    {% empty %}
-        <li>No topics added yet</li>
-    {% endfor %}
+      {% for entry in topic.entry_set.all %}
+      <!-- Texte de l'entrée est tronqué à 50 caractères -->
+      <li>{{ entry.text|truncatechars:50 }}</li>
+      {% empty %}
+      <!-- Message si aucune entrée pour ce sujet -->
+      <li>No logs for this topic.</li>
+      {% endfor %}
     </ul>
+  </li>
+  {% empty %}
+  <!-- Message si aucun sujet n'existe -->
+  <li>No topics added yet</li>
+  {% endfor %}
+</ul>
 
 {% endblock %}
